@@ -1,0 +1,7 @@
+{
+  "name": "Dot",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
