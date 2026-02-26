@@ -1,0 +1,134 @@
+.wrap {
+  padding: 16px;
+}
+
+.back {
+  border: 0;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--dot-color-primary);
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+.page-title {
+  text-align: center;
+  margin-top: 10px;
+  margin-bottom: 14px;
+}
+
+.page-title h1 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 800;
+  font-family: var(--dot-font-heading);
+}
+
+.page-title p {
+  margin: 6px 0 0;
+}
+
+.error {
+  margin-bottom: 12px;
+}
+
+.card {
+  background: var(--dot-color-surface);
+  border-radius: 22px;
+  box-shadow: var(--dot-shadow-card);
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+}
+
+.icon ion-icon {
+  font-size: 22px;
+  color: var(--dot-color-icon-muted);
+}
+
+.icon.pink {
+  background: rgba(255, 92, 138, 0.14);
+}
+
+.icon.mint {
+  background: rgba(131, 233, 199, 0.18);
+}
+
+.icon.rose {
+  background: rgba(255, 143, 163, 0.18);
+}
+
+.title {
+  font-family: var(--dot-font-heading);
+  font-weight: 800;
+  font-size: 16px;
+  margin-bottom: 2px;
+}
+
+.sub {
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.controls {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--dot-color-divider);
+}
+
+.range {
+  margin-bottom: 12px;
+}
+
+.range-row {
+  display: grid;
+  grid-template-columns: 1fr 42px;
+  gap: 10px;
+  align-items: center;
+}
+
+.value {
+  text-align: right;
+  font-weight: 800;
+  font-family: var(--dot-font-heading);
+}
+
+.time-input {
+  --background: var(--dot-color-muted-bg);
+  --border-radius: 14px;
+  padding: 8px 12px;
+}
+
+.tip {
+  background: linear-gradient(135deg, rgba(177, 151, 252, 0.12), rgba(255, 92, 138, 0.10));
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: var(--dot-shadow-card);
+  margin-bottom: 14px;
+}
+
+.tip-title {
+  font-family: var(--dot-font-heading);
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.save {
+  margin-top: 4px;
+}

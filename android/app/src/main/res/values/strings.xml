@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Dot</string>
+    <string name="title_activity_main">Dot</string>
+    <string name="package_name">com.ryldev_vb.dot</string>
+    <string name="custom_url_scheme">com.ryldev_vb.dot</string>
+</resources>

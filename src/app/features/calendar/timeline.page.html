@@ -1,0 +1,60 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/calendar"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Timeline</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="wrap">
+    <ion-searchbar class="dot-search" [(ngModel)]="query" placeholder="Search"></ion-searchbar>
+
+    <div class="loading" *ngIf="isLoading">
+      <ion-spinner name="crescent"></ion-spinner>
+    </div>
+
+    <div class="timeline" *ngIf="!isLoading">
+      <div class="timeline-row" *ngFor="let d of filteredDays">
+        <div class="date-col" aria-hidden="true">
+          <div class="dow">{{ dow(d) }}</div>
+          <div class="day">{{ dayNum(d) }}</div>
+          <div class="mon">{{ monthLabel(d) }}</div>
+        </div>
+
+        <div
+          class="dot-card entry"
+          [class.period-only]="(d.periodStart || d.periodEnd) && !d.moods.length && !d.flowLevel && !d.physical.length"
+        >
+          <div class="event" *ngIf="d.periodStart || d.periodEnd">
+            {{ periodText(d) }}
+          </div>
+
+          <div class="section" *ngIf="d.moods.length">
+            <div class="label">Moods:</div>
+            <div class="value">{{ moodsText(d) }}</div>
+          </div>
+
+          <div class="section" *ngIf="d.flowLevel">
+            <div class="label">Flow:</div>
+            <div class="value">{{ d.flowLevel | titlecase }}</div>
+          </div>
+
+          <div class="section" *ngIf="d.physical.length">
+            <div class="label">Symptoms:</div>
+            <div class="value">{{ symptomsText(d) }}</div>
+          </div>
+
+          <div class="section" *ngIf="!d.moods.length && !d.flowLevel && !d.physical.length && !(d.periodStart || d.periodEnd)">
+            <div class="value u-text-muted">No logs.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="empty" *ngIf="!filteredDays.length">
+        <div class="u-text-muted">No entries found.</div>
+      </div>
+    </div>
+  </div>
+</ion-content>

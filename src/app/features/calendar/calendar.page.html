@@ -1,0 +1,103 @@
+<ion-content [fullscreen]="true">
+  <div class="wrap">
+    <div class="page-title">
+      <ion-button class="dot-icon-button timeline-btn" aria-label="Open timeline" (click)="openTimeline()">
+        <ion-icon name="time-outline" aria-hidden="true"></ion-icon>
+      </ion-button>
+      <h1>Calendar</h1>
+      <p class="u-text-muted">View your full cycle history</p>
+    </div>
+
+    <div class="calendar-card">
+      <div class="month-row">
+        <button type="button" class="month-btn" (click)="prevMonth()" aria-label="Previous month">
+          <ion-icon name="chevron-back" aria-hidden="true"></ion-icon>
+        </button>
+
+        <div class="month-title">{{ monthTitle }}</div>
+
+        <button type="button" class="month-btn" (click)="nextMonth()" aria-label="Next month">
+          <ion-icon name="chevron-forward" aria-hidden="true"></ion-icon>
+        </button>
+      </div>
+
+      <div class="weekday-row">
+        <div class="weekday" *ngFor="let w of weekdayLabels">{{ w }}</div>
+      </div>
+
+      <div class="grid">
+        <button
+          class="day"
+          type="button"
+          *ngFor="let c of cells"
+          [class.outside]="!c.inMonth"
+          [class.today]="c.isToday"
+          [class.selected]="isSelected(c.date)"
+          [class.period]="c.isPeriodDay"
+          [class.predicted]="c.isPredictedPeriodDay && !c.isPeriodDay"
+          [class.fertile]="c.isFertileDay"
+          (click)="selectDay(c.date)"
+        >
+          <span class="num">{{ c.date | date : 'd' }}</span>
+        </button>
+      </div>
+
+      <div class="legend">
+        <div class="legend-item"><span class="dot period"></span>Period</div>
+        <div class="legend-item"><span class="dot predicted"></span>Predicted</div>
+        <div class="legend-item"><span class="dot fertile"></span>Fertile</div>
+        <div class="legend-item"><span class="dot today"></span>Today</div>
+      </div>
+    </div>
+
+    <div class="summary-card dot-card" *ngIf="selectedDate">
+      <div class="summary-head">
+        <div class="summary-left">
+          <div class="summary-date">{{ selectedTitle }}</div>
+          <div class="summary-sub u-text-muted" *ngIf="selectedCycleDay">Cycle Day {{ selectedCycleDay }}</div>
+        </div>
+
+        <button type="button" class="edit-btn" (click)="editSelectedDay()" aria-label="Edit selected day">
+          <ion-icon name="create-outline" aria-hidden="true"></ion-icon>
+          Edit
+        </button>
+      </div>
+
+      <div class="summary-rows" *ngIf="selectedMoods.length || selectedPhysical.length || selectedFlowLevel; else emptySummary">
+        <div class="summary-row">
+          <div class="summary-label">Moods:</div>
+          <div class="summary-values">
+            <div class="summary-pill" *ngFor="let m of moodTiles" [class.on]="selectedMoods.includes(m.key)" [class.hidden]="!selectedMoods.includes(m.key)">
+              <ion-icon [name]="m.icon" aria-hidden="true"></ion-icon>
+              <span>{{ m.label }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="summary-row" *ngIf="selectedFlowLevel">
+          <div class="summary-label">Flow:</div>
+          <div class="summary-values">
+            <div class="summary-pill flow">
+              <ion-icon name="water-outline" aria-hidden="true"></ion-icon>
+              <span>{{ selectedFlowLevel | titlecase }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="summary-row">
+          <div class="summary-label">Symptoms:</div>
+          <div class="summary-values">
+            <div class="summary-pill" *ngFor="let s of symptomTiles" [class.on]="selectedPhysical.includes(s.key)" [class.hidden]="!selectedPhysical.includes(s.key)">
+              <ion-icon [name]="s.icon" aria-hidden="true"></ion-icon>
+              <span>{{ s.label }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #emptySummary>
+        <div class="summary-empty u-text-muted">No moods or symptoms logged for this day.</div>
+      </ng-template>
+    </div>
+  </div>
+</ion-content>

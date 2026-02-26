@@ -1,0 +1,45 @@
+<div class="dot-tabbar" *ngIf="visible" role="navigation" aria-label="Bottom Navigation">
+  <button
+    type="button"
+    class="tab"
+    [class.active]="active === 'home'"
+    (click)="go('home')"
+  >
+    <ion-icon name="home-outline" aria-hidden="true"></ion-icon>
+    <span>Home</span>
+  </button>
+
+  <button
+    type="button"
+    class="tab"
+    [class.active]="active === 'calendar'"
+    (click)="go('calendar')"
+  >
+    <ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>
+    <span>Calendar</span>
+  </button>
+
+  <button type="button" class="plus" (click)="openTodayLog()" aria-label="Add log for today">
+    <ion-icon name="add" aria-hidden="true"></ion-icon>
+  </button>
+
+  <button
+    type="button"
+    class="tab"
+    [class.active]="active === 'learn'"
+    (click)="go('learn')"
+  >
+    <ion-icon name="book-outline" aria-hidden="true"></ion-icon>
+    <span>Learn</span>
+  </button>
+
+  <button
+    type="button"
+    class="tab"
+    [class.active]="active === 'settings'"
+    (click)="go('settings')"
+  >
+    <ion-icon name="settings-outline" aria-hidden="true"></ion-icon>
+    <span>Settings</span>
+  </button>
+</div>

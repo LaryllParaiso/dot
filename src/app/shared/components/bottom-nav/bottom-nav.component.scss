@@ -1,0 +1,61 @@
+.dot-tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 84px;
+  padding: 10px 18px calc(10px + env(safe-area-inset-bottom));
+
+  display: grid;
+  grid-template-columns: 1fr 1fr 74px 1fr 1fr;
+  align-items: end;
+
+  background: var(--dot-color-tabbar-bg);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--dot-color-tabbar-border);
+
+  z-index: 20;
+}
+
+.tab {
+  height: 58px;
+  border: 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+
+  color: var(--dot-color-label-muted);
+  font-family: var(--dot-font-body);
+  font-size: 12px;
+}
+
+.tab ion-icon {
+  font-size: 22px;
+}
+
+.tab.active {
+  color: var(--dot-color-primary);
+}
+
+.plus {
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 10px;
+
+  border: 0;
+  border-radius: 999px;
+  background: var(--dot-gradient-primary);
+
+  box-shadow: 0 10px 18px rgba(255, 92, 138, 0.28);
+
+  display: grid;
+  place-items: center;
+  color: white;
+}
+
+.plus ion-icon {
+  font-size: 34px;
+}

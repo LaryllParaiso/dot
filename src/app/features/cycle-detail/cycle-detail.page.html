@@ -1,0 +1,159 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Cycle</ion-title>
+    <ion-buttons slot="end">
+      <ion-button color="danger" fill="clear" [disabled]="isSaving || !cycle" (click)="confirmDelete()">
+        Delete
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="wrap">
+    <ion-text color="danger" *ngIf="error">{{ error }}</ion-text>
+
+    <ion-list inset="true" class="dot-card section" *ngIf="cycle">
+      <ion-item class="dot-input" lines="none">
+        <ion-label position="stacked">Start date</ion-label>
+        <ion-input type="date" [(ngModel)]="startDate"></ion-input>
+        <ion-icon slot="end" name="calendar-outline" aria-hidden="true"></ion-icon>
+      </ion-item>
+
+      <ion-item class="dot-input" lines="none">
+        <ion-label position="stacked">End date (optional)</ion-label>
+        <ion-input type="date" [(ngModel)]="endDate"></ion-input>
+        <ion-icon slot="end" name="calendar-outline" aria-hidden="true"></ion-icon>
+      </ion-item>
+
+      <ion-item lines="none">
+        <ion-label class="flow-label">Flow</ion-label>
+      </ion-item>
+
+      <ion-item lines="none">
+        <div class="flow-chips" aria-label="Flow level">
+          <button type="button" class="flow-chip" [class.on]="flowLevel === 'light'" (click)="flowLevel = 'light'">
+            <div class="drops"><ion-icon name="water-outline" aria-hidden="true"></ion-icon></div>
+            <div class="text">Light</div>
+          </button>
+          <button type="button" class="flow-chip" [class.on]="flowLevel === 'medium'" (click)="flowLevel = 'medium'">
+            <div class="drops">
+              <ion-icon name="water-outline" aria-hidden="true"></ion-icon>
+              <ion-icon name="water-outline" aria-hidden="true"></ion-icon>
+            </div>
+            <div class="text">Medium</div>
+          </button>
+          <button type="button" class="flow-chip" [class.on]="flowLevel === 'heavy'" (click)="flowLevel = 'heavy'">
+            <div class="drops">
+              <ion-icon name="water-outline" aria-hidden="true"></ion-icon>
+              <ion-icon name="water-outline" aria-hidden="true"></ion-icon>
+              <ion-icon name="water-outline" aria-hidden="true"></ion-icon>
+            </div>
+            <div class="text">Heavy</div>
+          </button>
+        </div>
+      </ion-item>
+
+      <ion-item class="dot-input" lines="none">
+        <ion-label position="stacked">Notes</ion-label>
+        <ion-textarea autoGrow="true" [(ngModel)]="notes" placeholder="Add any notes about this cycle..."></ion-textarea>
+      </ion-item>
+
+      <ion-item lines="none" class="save-row">
+        <ion-button class="dot-button-primary save-btn" [disabled]="isSaving" (click)="save()">
+          {{ isSaving ? 'Saving…' : 'Save' }}
+        </ion-button>
+      </ion-item>
+    </ion-list>
+
+    <ion-list inset="true" class="dot-card section" *ngIf="cycle">
+      <ion-item lines="none">
+        <ion-label>
+          <h2>Symptoms</h2>
+          <p class="u-text-muted">Add symptoms for a date within this cycle</p>
+        </ion-label>
+      </ion-item>
+
+      <ion-item class="dot-input" lines="none">
+        <ion-label position="stacked">Date</ion-label>
+        <ion-input type="date" [(ngModel)]="symptomDate"></ion-input>
+        <ion-icon slot="end" name="calendar-outline" aria-hidden="true"></ion-icon>
+      </ion-item>
+
+      <ion-item lines="none">
+        <ion-label class="tile-head">
+          <div class="tile-title">Symptoms</div>
+          <div class="u-text-muted">Tap to select</div>
+        </ion-label>
+      </ion-item>
+
+      <ion-item lines="none">
+        <div class="tiles" aria-label="Physical symptoms">
+          <button
+            type="button"
+            class="tile"
+            *ngFor="let s of symptomTiles"
+            [class.on]="isPhysicalOn(s.key)"
+            (click)="togglePhysical(s.key)"
+          >
+            <ion-icon [name]="s.icon" aria-hidden="true"></ion-icon>
+            <div class="label">{{ s.label }}</div>
+          </button>
+        </div>
+      </ion-item>
+
+      <ion-item lines="none">
+        <ion-label class="tile-head">
+          <div class="tile-title">Mood</div>
+          <div class="u-text-muted">Choose one</div>
+        </ion-label>
+      </ion-item>
+
+      <ion-item lines="none">
+        <div class="tiles tiles-3" aria-label="Mood">
+          <button
+            type="button"
+            class="tile"
+            *ngFor="let m of moodTiles"
+            [class.on]="isMoodOn(m.key)"
+            (click)="toggleMood(m.key)"
+          >
+            <ion-icon [name]="m.icon" aria-hidden="true"></ion-icon>
+            <div class="label">{{ m.label }}</div>
+          </button>
+        </div>
+      </ion-item>
+
+      <ion-item class="dot-input" lines="none">
+        <ion-label position="stacked">Notes (optional)</ion-label>
+        <ion-textarea autoGrow="true" [(ngModel)]="symptomNotes" placeholder="Add notes (optional)..."></ion-textarea>
+      </ion-item>
+
+      <ion-item lines="none">
+        <ion-button class="dot-button-secondary" expand="block" fill="outline" color="primary" [disabled]="isSaving" (click)="addSymptom()">
+          Add symptom entry
+        </ion-button>
+      </ion-item>
+
+      <ion-item lines="none" *ngIf="symptoms.length === 0">
+        <ion-label class="u-text-muted">No symptom entries yet.</ion-label>
+      </ion-item>
+
+      <ion-item *ngFor="let s of symptoms" lines="full">
+        <ion-label>
+          <h3>{{ s.date | date : 'mediumDate' }}</h3>
+          <p class="u-text-muted">Physical: {{ formatKeys(s.physical) }}</p>
+          <p class="u-text-muted">Moods: {{ formatKeys(s.emotional) }}</p>
+          <p class="u-text-muted" *ngIf="cycle">Flow: {{ (s.flowLevel ?? cycle.flowLevel) | titlecase }}</p>
+          <p class="u-text-muted" *ngIf="s.notes">Notes: {{ s.notes }}</p>
+        </ion-label>
+        <ion-button slot="end" fill="clear" color="medium" [disabled]="isSaving" (click)="confirmDeleteSymptom(s)">
+          Delete
+        </ion-button>
+      </ion-item>
+    </ion-list>
+  </div>
+</ion-content>

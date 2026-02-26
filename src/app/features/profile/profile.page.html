@@ -1,0 +1,44 @@
+<ion-content [fullscreen]="true">
+  <div class="wrap" *ngIf="profile as p">
+    <button type="button" class="back" (click)="back()">
+      <ion-icon name="chevron-back" aria-hidden="true"></ion-icon>
+      <span>Back to Settings</span>
+    </button>
+
+    <div class="page-title">
+      <h1>Profile</h1>
+      <p class="u-text-muted">Personal details &amp; preferences</p>
+    </div>
+
+    <div class="card">
+      <div class="section-head">
+        <div class="icon violet"><ion-icon name="person-outline" aria-hidden="true"></ion-icon></div>
+        <div>
+          <div class="section-title">About you</div>
+        </div>
+      </div>
+
+      <ion-item class="dot-input" lines="none">
+        <ion-label position="stacked">Age (optional)</ion-label>
+        <ion-input type="number" inputmode="numeric" [(ngModel)]="p.age" (ngModelChange)="onChange()"></ion-input>
+      </ion-item>
+    </div>
+
+    <div class="card">
+      <div class="section-head">
+        <div class="icon gray"><ion-icon name="sparkles-outline" aria-hidden="true"></ion-icon></div>
+        <div>
+          <div class="section-title">App setup</div>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="left">
+          <div class="label">Onboarding</div>
+          <div class="sub u-text-muted">Mark setup as complete</div>
+        </div>
+        <ion-toggle [(ngModel)]="p.onboardingCompleted" (ngModelChange)="onChange()"></ion-toggle>
+      </div>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,44 @@
+<ion-content [fullscreen]="true">
+  <div class="wrap">
+    <div class="topbar">
+      <ion-back-button defaultHref="/education"></ion-back-button>
+      <button type="button" class="icon-btn" aria-label="Bookmark">
+        <ion-icon name="bookmark-outline" aria-hidden="true"></ion-icon>
+      </button>
+    </div>
+
+    <ng-container *ngIf="topic as t; else missing">
+      <div class="meta-row">
+        <div class="tag">{{ getCategoryLabel(t) }}</div>
+        <div class="read">
+          <ion-icon name="time-outline" aria-hidden="true"></ion-icon>
+          <span>{{ getReadTimeMinutes(t) }} min read</span>
+        </div>
+      </div>
+
+      <h1 class="title">{{ t.title }}</h1>
+      <p class="subtitle u-text-muted">{{ t.subtitle }}</p>
+
+      <div class="paragraph" *ngFor="let p of t.content">
+        {{ p }}
+      </div>
+
+      <div class="tips-card" *ngIf="t.quickTips?.length">
+        <div class="tips-head">
+          <span class="bulb" aria-hidden="true">💡</span>
+          <div class="tips-title">Quick Tips</div>
+        </div>
+
+        <ul class="tips-list">
+          <li *ngFor="let tip of t.quickTips">{{ tip }}</li>
+        </ul>
+      </div>
+    </ng-container>
+
+    <ng-template #missing>
+      <div class="missing">
+        <div class="u-text-muted">Topic not found.</div>
+      </div>
+    </ng-template>
+  </div>
+</ion-content>

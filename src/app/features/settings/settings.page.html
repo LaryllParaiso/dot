@@ -1,0 +1,148 @@
+<ion-content [fullscreen]="true">
+  <div class="wrap" *ngIf="profile as p">
+    <div class="page-title">
+      <h1>Settings</h1>
+      <p class="u-text-muted">Customize your experience</p>
+    </div>
+
+    <div class="card">
+      <div class="section-head">
+        <div class="icon pink"><ion-icon name="calendar-outline" aria-hidden="true"></ion-icon></div>
+        <div>
+          <div class="section-title">Cycle Settings</div>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="left">
+          <div class="label">Cycle Length</div>
+          <div class="sub u-text-muted">Days between periods</div>
+        </div>
+        <div class="stepper">
+          <button type="button" class="step" (click)="decAvgCycle()">-</button>
+          <div class="val">{{ p.avgCycleLength }}</div>
+          <button type="button" class="step" (click)="incAvgCycle()">+</button>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="setting-row">
+        <div class="left">
+          <div class="label">Period Length</div>
+          <div class="sub u-text-muted">Typical period duration</div>
+        </div>
+        <div class="stepper">
+          <button type="button" class="step" (click)="decAvgPeriod()">-</button>
+          <div class="val">{{ p.avgPeriodDuration }}</div>
+          <button type="button" class="step" (click)="incAvgPeriod()">+</button>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="nav-card" (click)="openNotifications()">
+      <div class="icon mint"><ion-icon name="notifications-outline" aria-hidden="true"></ion-icon></div>
+      <div class="text">
+        <div class="section-title">Notifications</div>
+        <div class="sub u-text-muted">Manage reminders &amp; alerts</div>
+      </div>
+      <ion-icon name="chevron-forward" class="chev" aria-hidden="true"></ion-icon>
+    </button>
+
+    <button type="button" class="nav-card" (click)="openProfile()">
+      <div class="icon violet"><ion-icon name="person-outline" aria-hidden="true"></ion-icon></div>
+      <div class="text">
+        <div class="section-title">Profile</div>
+        <div class="sub u-text-muted">Personal details &amp; preferences</div>
+      </div>
+      <ion-icon name="chevron-forward" class="chev" aria-hidden="true"></ion-icon>
+    </button>
+
+    <button type="button" class="nav-card" (click)="openEducation()">
+      <div class="icon pink"><ion-icon name="book-outline" aria-hidden="true"></ion-icon></div>
+      <div class="text">
+        <div class="section-title">Learn</div>
+        <div class="sub u-text-muted">Tips &amp; menstrual health facts</div>
+      </div>
+      <ion-icon name="chevron-forward" class="chev" aria-hidden="true"></ion-icon>
+    </button>
+
+    <button type="button" class="nav-card" (click)="openPrivacySecurity()">
+      <div class="icon violet"><ion-icon name="shield-checkmark-outline" aria-hidden="true"></ion-icon></div>
+      <div class="text">
+        <div class="section-title">Privacy &amp; Security</div>
+        <div class="sub u-text-muted">PIN lock &amp; recovery options</div>
+      </div>
+      <ion-icon name="chevron-forward" class="chev" aria-hidden="true"></ion-icon>
+    </button>
+
+    <div class="card">
+      <div class="section-head">
+        <div class="icon gray"><ion-icon name="moon-outline" aria-hidden="true"></ion-icon></div>
+        <div>
+          <div class="section-title">Appearance</div>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="left">
+          <div class="label">Dark Mode</div>
+          <div class="sub u-text-muted">Switch to dark theme</div>
+        </div>
+        <ion-toggle [(ngModel)]="darkMode"></ion-toggle>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-head">
+        <div class="icon mint"><ion-icon name="download-outline" aria-hidden="true"></ion-icon></div>
+        <div>
+          <div class="section-title">Data Management</div>
+        </div>
+      </div>
+
+      <button type="button" class="action-row" (click)="toggleData()">
+        <div class="label">Export Data</div>
+        <ion-icon name="chevron-down" aria-hidden="true"></ion-icon>
+      </button>
+
+      <button type="button" class="action-row" (click)="toggleData()">
+        <div class="label">Import Data</div>
+        <ion-icon name="chevron-down" aria-hidden="true"></ion-icon>
+      </button>
+
+      <div class="data" *ngIf="showDataManagement">
+        <ion-button expand="block" [disabled]="backupBusy" (click)="exportBackup()">Export backup (.txt)</ion-button>
+
+        <input
+          #backupFileInput
+          type="file"
+          accept=".txt,text/plain"
+          (change)="onBackupFileSelected($event)"
+          style="display: none"
+        />
+
+        <ion-button expand="block" fill="outline" [disabled]="backupBusy" (click)="openBackupFilePicker(backupFileInput)">
+          Import from .txt file
+        </ion-button>
+
+        <ion-button expand="block" color="danger" [disabled]="backupBusy || !backupImportText" (click)="restoreBackup()">
+          Restore backup
+        </ion-button>
+
+        <ion-text color="danger" *ngIf="backupError">{{ backupError }}</ion-text>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="u-text-muted">ⓘ Dot v{{ appVersion }}</div>
+      <div class="u-text-muted">Your data is stored locally on your device</div>
+    </div>
+
+    <div class="debug" *ngIf="debugTools">
+      <button type="button" class="debug-toggle" (click)="debugRefreshPending()">Refresh pending</button>
+      <ion-text color="danger" *ngIf="debugError">{{ debugError }}</ion-text>
+      <pre class="debug-json" *ngIf="debugPendingJson">{{ debugPendingJson }}</pre>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,116 @@
+.wrap {
+  padding: 16px;
+}
+
+.page-title {
+  text-align: center;
+  margin-top: 10px;
+  margin-bottom: 14px;
+}
+
+.page-title h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  font-family: var(--dot-font-heading);
+}
+
+.page-title p {
+  margin: 6px 0 0;
+}
+
+.dot-search {
+  --background: var(--dot-color-muted-bg);
+  --border-radius: 18px;
+  --box-shadow: none;
+  --color: var(--dot-color-text);
+  --placeholder-color: var(--dot-color-label-muted);
+  --icon-color: var(--dot-color-label-muted);
+  margin-bottom: 12px;
+}
+
+.chips {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin-bottom: 12px;
+}
+
+.chip {
+  flex: 0 0 auto;
+  border: 1px solid var(--dot-color-divider);
+  background: var(--dot-color-surface);
+  border-radius: 999px;
+  padding: 10px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: var(--dot-shadow-sm);
+  color: var(--dot-color-text);
+  font-weight: 600;
+}
+
+.chip ion-icon {
+  font-size: 18px;
+  color: var(--dot-color-icon-muted);
+}
+
+.chip.active {
+  background: var(--dot-gradient-primary);
+  border-color: transparent;
+  color: #fff;
+}
+
+.chip.active ion-icon {
+  color: #fff;
+}
+
+.article {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: var(--dot-color-surface);
+  border-radius: 22px;
+  box-shadow: var(--dot-shadow-card);
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: rgba(255, 92, 138, 0.12);
+  color: var(--dot-color-primary);
+  font-weight: 700;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.title {
+  font-family: var(--dot-font-heading);
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--dot-color-text);
+  margin-bottom: 8px;
+}
+
+.desc {
+  font-size: 14px;
+  line-height: 1.35;
+  margin-bottom: 12px;
+}
+
+.meta {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--dot-color-primary);
+}
+
+.empty {
+  margin-top: 10px;
+  text-align: center;
+}

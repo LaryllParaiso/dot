@@ -1,0 +1,58 @@
+<ion-content [fullscreen]="true">
+  <div class="wrap" *ngIf="profile as p">
+    <button type="button" class="back" (click)="back()">
+      <ion-icon name="chevron-back" aria-hidden="true"></ion-icon>
+      <span>Back to Settings</span>
+    </button>
+
+    <div class="page-title">
+      <h1>Privacy &amp; Security</h1>
+      <p class="u-text-muted">Manage your lock and recovery</p>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div class="icon violet"><ion-icon name="key-outline" aria-hidden="true"></ion-icon></div>
+        <div class="text">
+          <div class="title">PIN Lock</div>
+          <div class="sub u-text-muted">Require a PIN to open the app</div>
+        </div>
+        <ion-toggle [(ngModel)]="pinEnabledModel"></ion-toggle>
+      </div>
+
+      <div class="divider"></div>
+
+      <button type="button" class="action-row" (click)="openPinSetup()">
+        <div class="label">{{ hasPin ? 'Change PIN' : 'Set up PIN' }}</div>
+        <ion-icon name="chevron-forward" aria-hidden="true"></ion-icon>
+      </button>
+
+      <button type="button" class="danger-row" *ngIf="hasPin" (click)="removePin()">
+        <div class="label">Remove PIN</div>
+        <ion-icon name="trash-outline" aria-hidden="true"></ion-icon>
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="section-head">
+        <div class="icon violet"><ion-icon name="shield-checkmark-outline" aria-hidden="true"></ion-icon></div>
+        <div>
+          <div class="section-title">Security Question</div>
+          <div class="sub u-text-muted">Asked before resetting your PIN</div>
+        </div>
+      </div>
+
+      <div class="security-fields">
+        <ion-item class="dot-input" lines="none">
+          <ion-label position="stacked">Question</ion-label>
+          <ion-input [(ngModel)]="p.settings.securityQuestion" (ngModelChange)="onChange()"></ion-input>
+        </ion-item>
+
+        <ion-item class="dot-input" lines="none">
+          <ion-label position="stacked">Answer</ion-label>
+          <ion-input type="password" [(ngModel)]="p.settings.securityAnswer" (ngModelChange)="onChange()"></ion-input>
+        </ion-item>
+      </div>
+    </div>
+  </div>
+</ion-content>

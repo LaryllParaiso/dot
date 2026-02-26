@@ -1,0 +1,131 @@
+.wrap {
+  padding: 16px;
+}
+
+.back {
+  border: 0;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--dot-color-primary);
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+.page-title {
+  text-align: center;
+  margin-top: 10px;
+  margin-bottom: 14px;
+}
+
+.page-title h1 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 800;
+  font-family: var(--dot-font-heading);
+}
+
+.page-title p {
+  margin: 6px 0 0;
+}
+
+.card {
+  background: var(--dot-color-surface);
+  border-radius: 22px;
+  box-shadow: var(--dot-shadow-card);
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+}
+
+.icon ion-icon {
+  font-size: 22px;
+  color: var(--dot-color-icon-muted);
+}
+
+.icon.violet {
+  background: rgba(177, 151, 252, 0.18);
+}
+
+.title {
+  font-family: var(--dot-font-heading);
+  font-weight: 800;
+  font-size: 16px;
+  margin-bottom: 2px;
+}
+
+.sub {
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.divider {
+  height: 1px;
+  background: var(--dot-color-divider);
+  margin: 12px 0;
+}
+
+.section-head {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-family: var(--dot-font-heading);
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--dot-color-text);
+}
+
+.action-row,
+.danger-row {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 10px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.action-row ion-icon {
+  color: var(--dot-color-label-muted);
+}
+
+.danger-row {
+  color: var(--ion-color-danger);
+}
+
+.danger-row ion-icon {
+  color: var(--ion-color-danger);
+}
+
+.label {
+  font-weight: 700;
+  color: var(--dot-color-text);
+}
+
+.security-fields {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}

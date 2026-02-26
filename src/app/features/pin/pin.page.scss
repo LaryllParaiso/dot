@@ -1,0 +1,115 @@
+.wrap {
+  padding: 18px 20px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.top {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.back {
+  font-weight: 700;
+}
+
+.header {
+  text-align: center;
+  margin-top: 8px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  font-family: var(--dot-font-heading);
+}
+
+.subtitle {
+  margin: 0;
+  margin-top: 6px;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 0 0;
+}
+
+.dot {
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
+  border: 1px solid var(--dot-color-border);
+  background: var(--dot-color-muted-bg);
+  display: grid;
+  place-items: center;
+  font-family: var(--dot-font-heading);
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--ion-text-color, #111111);
+}
+
+.dot.filled {
+  border-color: rgba(255, 92, 138, 0.45);
+  background: rgba(255, 92, 138, 0.10);
+}
+
+.show {
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: -6px;
+}
+
+.show ion-icon {
+  font-size: 18px;
+  color: var(--dot-color-icon-muted);
+}
+
+.error {
+  text-align: center;
+  color: var(--ion-color-danger);
+  font-size: 13px;
+}
+
+.keypad {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.key {
+  height: 62px;
+  width: 100%;
+  font-size: 20px;
+  font-weight: 800;
+  --padding-start: 0;
+  --padding-end: 0;
+  --border-radius: 999px;
+  --background: var(--dot-color-muted-bg);
+  --color: var(--dot-color-text);
+}
+
+.key.util {
+  font-size: 14px;
+  font-weight: 700;
+  --background: transparent;
+  --color: var(--dot-color-label-muted);
+}
+
+.continue {
+  margin-top: 8px;
+}

@@ -1,0 +1,152 @@
+.wrap {
+  padding: 16px;
+}
+
+ion-list + ion-list {
+  margin-top: 16px;
+}
+
+ion-list.section {
+  padding: 14px;
+}
+
+ion-list.section ion-item {
+  --background: transparent;
+}
+
+ion-list.section ion-item.dot-input {
+  --background: var(--dot-color-neutral-0);
+  border: 1px solid var(--dot-color-border);
+  border-radius: 18px;
+  overflow: hidden;
+  --inner-border-width: 0px;
+  --border-width: 0px;
+  --highlight-height: 0px;
+  --padding-start: 14px;
+  --inner-padding-end: 14px;
+  --min-height: 54px;
+}
+
+.save-row {
+  --padding-start: 0px;
+  --inner-padding-end: 0px;
+}
+
+.save-btn {
+  height: 46px;
+  min-width: 110px;
+  --padding-start: 22px;
+  --padding-end: 22px;
+}
+
+.flow-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--dot-color-text);
+}
+
+.flow-chips {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding: 4px 0 6px;
+}
+
+.flow-chip {
+  height: 86px;
+  border-radius: 18px;
+  border: 1px solid var(--dot-color-border);
+  background: var(--dot-color-surface);
+  color: var(--dot-color-text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.flow-chip .drops {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.flow-chip ion-icon {
+  font-size: 22px;
+  color: var(--dot-color-icon-muted);
+}
+
+.flow-chip .text {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.flow-chip.on {
+  border-color: rgba(255, 92, 138, 0.55);
+  background: rgba(255, 92, 138, 0.10);
+  color: var(--dot-color-primary);
+}
+
+.flow-chip.on ion-icon {
+  color: var(--dot-color-primary);
+}
+
+.tile-head {
+  margin: 6px 0 0;
+}
+
+.tile-title {
+  font-family: var(--dot-font-heading);
+  font-weight: 800;
+  color: var(--dot-color-text);
+  margin-bottom: 2px;
+}
+
+.tiles {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding: 6px 0 2px;
+}
+
+.tiles-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.tile {
+  height: 86px;
+  border-radius: 18px;
+  border: 1px solid var(--dot-color-border);
+  background: var(--dot-color-surface);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  color: var(--dot-color-text);
+}
+
+.tile ion-icon {
+  font-size: 24px;
+  color: var(--dot-color-icon-muted);
+}
+
+.tile .label {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tile.on {
+  border-color: rgba(255, 92, 138, 0.55);
+  background: rgba(255, 92, 138, 0.08);
+  color: var(--dot-color-primary);
+}
+
+.tile.on ion-icon {
+  color: var(--dot-color-primary);
+}

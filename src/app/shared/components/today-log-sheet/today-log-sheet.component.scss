@@ -1,0 +1,155 @@
+.sheet-header {
+  --background: transparent;
+}
+
+.sheet-top {
+  display: grid;
+  grid-template-columns: 44px 1fr 72px;
+  align-items: center;
+  gap: 8px;
+
+  padding: 14px 14px 8px;
+  background: var(--dot-color-tabbar-bg);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--dot-color-tabbar-border);
+}
+
+.close {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  color: var(--dot-color-icon-muted);
+}
+
+.title {
+  text-align: center;
+  font-family: var(--dot-font-heading);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--dot-color-text);
+}
+
+.save {
+  justify-self: end;
+  border: 0;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(255, 92, 138, 0.18);
+  color: var(--dot-color-primary);
+  font-weight: 600;
+}
+
+.sheet {
+  padding: 16px 16px 28px;
+}
+
+.error {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.section {
+  background: var(--dot-color-surface);
+  border-radius: 18px;
+  box-shadow: var(--dot-shadow-card);
+
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.section-title {
+  font-family: var(--dot-font-heading);
+  font-weight: 700;
+  font-size: 16px;
+  margin-bottom: 12px;
+  color: var(--dot-color-text);
+}
+
+.action {
+  width: 100%;
+  height: 54px;
+  border-radius: 16px;
+  border: 1px solid var(--dot-color-border);
+  background: var(--dot-color-surface);
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+
+  font-weight: 600;
+  color: var(--dot-color-text);
+}
+
+.action + .action {
+  margin-top: 10px;
+}
+
+.action ion-icon {
+  font-size: 22px;
+  color: var(--dot-color-icon-muted);
+}
+
+.action.action-end {
+  border-color: rgba(177, 156, 217, 0.38);
+  background: rgba(177, 156, 217, 0.14);
+}
+
+.action.action-end ion-icon {
+  color: var(--dot-color-predicted);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.tiles-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.tile {
+  height: 86px;
+  border-radius: 18px;
+  border: 1px solid var(--dot-color-border);
+  background: var(--dot-color-surface);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  color: var(--dot-color-text);
+}
+
+.tile ion-icon {
+  font-size: 24px;
+}
+
+.tile .label {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tile.on {
+  border-color: rgba(255, 92, 138, 0.55);
+  background: rgba(255, 92, 138, 0.08);
+  color: var(--dot-color-primary);
+}
+
+.notes {
+  --background: transparent;
+  --padding-start: 0px;
+  --padding-end: 0px;
+  --padding-top: 0px;
+  --padding-bottom: 0px;
+
+  font-size: 14px;
+  color: var(--dot-color-text);
+}

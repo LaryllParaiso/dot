@@ -1,0 +1,182 @@
+<ion-content [fullscreen]="true">
+  <div class="home">
+    <div class="hero">
+      <div class="hero-top">
+        <div class="hero-date">
+          <div class="hero-today">{{ todayText }}</div>
+          <div class="hero-month">{{ monthText }}</div>
+        </div>
+
+        <ion-button class="dot-icon-button hero-icon" aria-label="Settings" (click)="goSettings()">
+          <ion-icon name="settings-outline" aria-hidden="true"></ion-icon>
+        </ion-button>
+      </div>
+
+      <div class="hero-main">
+        <div class="ring" [style.--p]="progressPercent">
+          <div class="ring-inner">
+            <div class="ring-value">
+              {{ ringValue }}
+            </div>
+            <div class="ring-label">
+              {{ ringLabel }}
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-title">
+            <ng-container *ngIf="activeCycle">Period in progress</ng-container>
+            <ng-container *ngIf="!activeCycle && daysUntilPeriod !== null">Next period in {{ daysUntilPeriod }} days</ng-container>
+            <ng-container *ngIf="!activeCycle && daysUntilPeriod === null">Log a cycle to enable predictions</ng-container>
+          </div>
+          <div class="stat-sub">{{ secondaryLabel }}</div>
+
+          <div class="confidence" aria-label="Prediction confidence">
+            <span class="conf-dot" [class.active]="!!prediction"></span>
+            <span class="conf-dot" [class.active]="confidenceLevel === 'medium' || confidenceLevel === 'high'"></span>
+            <span class="conf-dot" [class.active]="confidenceLevel === 'high'"></span>
+          </div>
+
+          <div class="hero-actions">
+            <ion-button class="dot-button-secondary" [class.end-period]="!!activeCycle" (click)="togglePeriod()">
+              {{ activeCycle ? 'End Period' : 'Start Period' }}
+            </ion-button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dot-card week">
+      <div class="week-header">
+        <div class="week-title">This Week</div>
+        <ion-button fill="clear" size="small" (click)="goCalendar()">Calendar</ion-button>
+      </div>
+
+      <div class="week-row">
+        <button
+          type="button"
+          class="week-cell"
+          *ngFor="let d of weekCells"
+          [class.today]="d.isToday"
+          (click)="openWeekDay(d.date)"
+        >
+          <div class="week-label">{{ d.label }}</div>
+          <div class="week-day">{{ d.day }}</div>
+          <div class="week-marker" aria-hidden="true">
+            <span class="marker period" *ngIf="d.isPeriod"></span>
+            <span class="marker predicted" *ngIf="!d.isPeriod && d.isPredicted"></span>
+            <span class="marker fertile" *ngIf="!d.isPeriod && !d.isPredicted && d.isFertile"></span>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <div class="quick-grid">
+      <div class="dot-card quick-card tip-card">
+        <div class="tip-top">
+          <div class="tip-emoji" aria-hidden="true">🌸</div>
+          <div class="tip-text">
+            <div class="quick-title">{{ tipTitle }}</div>
+            <div class="quick-sub">{{ tipBody }}</div>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="dot-card quick-card insights-card" (click)="goInsights()">
+        <div class="quick-title">Insights</div>
+        <div class="quick-sub">Patterns and predictions</div>
+      </button>
+    </div>
+
+    <div class="dot-card controls">
+      <div class="controls-title">Flow level</div>
+      <ion-segment class="flow-seg" [(ngModel)]="flowLevel">
+        <ion-segment-button value="light">
+          <ion-label>Light</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="medium">
+          <ion-label>Medium</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="heavy">
+          <ion-label>Heavy</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+    </div>
+
+    <div class="dot-card recent" *ngIf="recentCycles.length">
+      <div class="section-header">
+        <div class="section-title">Recent Cycles</div>
+        <ion-button fill="clear" size="small" (click)="goCalendar()">See all</ion-button>
+      </div>
+
+      <div class="cycle-row" *ngFor="let c of (recentCycles | slice : 0 : 3)">
+        <div class="cycle-info">
+          <div class="cycle-dates">
+            {{ c.startDate | date : 'mediumDate' }}
+            <span *ngIf="c.endDate">– {{ c.endDate | date : 'mediumDate' }}</span>
+            <span *ngIf="!c.endDate">(ongoing)</span>
+          </div>
+          <div class="cycle-meta u-text-muted">Flow: {{ c.flowLevel }} · Cycle length: {{ c.cycleLength ?? '—' }}</div>
+        </div>
+
+        <div class="cycle-actions">
+          <ion-button class="dot-icon-button mini" aria-label="Edit cycle" (click)="goCycleDetail(c.id)">
+            <ion-icon name="create-outline" aria-hidden="true"></ion-icon>
+          </ion-button>
+          <ion-button class="dot-icon-button mini" aria-label="Delete cycle" (click)="deleteCycle(c.id)">
+            <ion-icon name="trash-outline" aria-hidden="true"></ion-icon>
+          </ion-button>
+        </div>
+      </div>
+    </div>
+
+    <ng-container *ngIf="debugTools">
+      <ion-list inset="true" class="u-mt-4">
+        <ion-item lines="none">
+          <ion-label>
+            <h2>Dot Theme Preview</h2>
+            <p class="u-text-muted">Check fonts, buttons, cards, and inputs</p>
+          </ion-label>
+        </ion-item>
+
+        <ion-item lines="none">
+          <ion-button color="primary">Primary</ion-button>
+          <ion-button fill="outline" color="primary">Secondary</ion-button>
+          <ion-button class="dot-icon-button" aria-label="Icon button">
+            <ion-icon name="heart-outline" aria-hidden="true"></ion-icon>
+          </ion-button>
+        </ion-item>
+
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>Card Title</ion-card-title>
+            <ion-card-subtitle class="u-text-muted">Card subtitle</ion-card-subtitle>
+          </ion-card-header>
+          <ion-card-content>
+            Body text uses Inter. Headings use Poppins.
+          </ion-card-content>
+        </ion-card>
+
+        <ion-item class="dot-input">
+          <ion-label position="stacked">Sample Input</ion-label>
+          <ion-input placeholder="Type here..."></ion-input>
+        </ion-item>
+      </ion-list>
+
+      <ion-list inset="true" class="u-mt-4">
+        <ion-item lines="none">
+          <ion-label>
+            <h2>PIN</h2>
+            <p class="u-text-muted">hasPin: {{ hasPin }} | unlocked: {{ isUnlocked }}</p>
+          </ion-label>
+        </ion-item>
+
+        <ion-item lines="none">
+          <ion-button color="primary" (click)="goSetPin()">Set PIN</ion-button>
+          <ion-button fill="outline" color="primary" [disabled]="!hasPin" (click)="lockNow()">Lock</ion-button>
+          <ion-button fill="clear" color="medium" [disabled]="!hasPin" (click)="resetPin()">Reset</ion-button>
+        </ion-item>
+      </ion-list>
+    </ng-container>
+  </div>
+</ion-content>

@@ -1,0 +1,131 @@
+.wrap {
+  padding: 16px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.icon-btn {
+  border: 0;
+  background: transparent;
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  color: var(--dot-color-icon-muted);
+}
+
+.icon-btn:active {
+  background: var(--dot-color-muted-bg);
+  color: var(--dot-color-text);
+}
+
+.icon-btn ion-icon {
+  font-size: 20px;
+}
+
+.meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 6px;
+  margin-bottom: 10px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(255, 92, 138, 0.12);
+  color: var(--dot-color-primary);
+  font-weight: 800;
+  font-size: 12px;
+}
+
+.read {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--dot-color-label-muted);
+}
+
+.read ion-icon {
+  color: var(--dot-color-icon-muted);
+}
+
+.title {
+  margin: 6px 0 10px;
+  font-family: var(--dot-font-heading);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  font-size: 30px;
+  color: var(--dot-color-text);
+}
+
+.subtitle {
+  margin: 0 0 14px;
+  line-height: 1.35;
+}
+
+.paragraph {
+  margin: 0 0 14px;
+  line-height: 1.6;
+  font-size: 15px;
+  color: var(--dot-color-text);
+}
+
+.tips-card {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(168, 230, 207, 0.30), rgba(255, 154, 162, 0.20));
+  box-shadow: var(--dot-shadow-card);
+}
+
+.tips-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.bulb {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.tips-title {
+  font-family: var(--dot-font-heading);
+  font-weight: 900;
+  color: var(--dot-color-text);
+}
+
+.tips-list {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--dot-color-text);
+}
+
+.tips-list li {
+  margin: 8px 0;
+  line-height: 1.4;
+}
+
+.missing {
+  margin-top: 20px;
+  text-align: center;
+}

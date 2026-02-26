@@ -1,0 +1,57 @@
+<ion-content [fullscreen]="true">
+  <div class="wrap">
+    <div class="top">
+      <ion-button class="back" fill="clear" (click)="skip()" *ngIf="mode === 'setup'">Skip</ion-button>
+    </div>
+
+    <div class="header">
+      <h1>{{ title }}</h1>
+      <p class="subtitle u-text-muted">{{ subtitle }}</p>
+    </div>
+
+    <div class="dots" aria-label="PIN entry">
+      <div class="dot" [class.filled]="pin.length > 0">{{ showPin ? (pin[0] || '') : (pin.length > 0 ? '*' : '') }}</div>
+      <div class="dot" [class.filled]="pin.length > 1">{{ showPin ? (pin[1] || '') : (pin.length > 1 ? '*' : '') }}</div>
+      <div class="dot" [class.filled]="pin.length > 2">{{ showPin ? (pin[2] || '') : (pin.length > 2 ? '*' : '') }}</div>
+      <div class="dot" [class.filled]="pin.length > 3">{{ showPin ? (pin[3] || '') : (pin.length > 3 ? '*' : '') }}</div>
+    </div>
+
+    <button type="button" class="show" (click)="toggleShowPin()">
+      <ion-icon [name]="showPin ? 'eye-off-outline' : 'eye-outline'" aria-hidden="true"></ion-icon>
+      <span class="u-text-muted">{{ showPin ? 'Hide PIN' : 'Show PIN' }}</span>
+    </button>
+
+    <div class="error" *ngIf="error">{{ error }}</div>
+
+    <div class="keypad" role="group" aria-label="Numeric keypad">
+      <div class="row">
+        <ion-button class="key" fill="clear" (click)="pressDigit(1)">1</ion-button>
+        <ion-button class="key" fill="clear" (click)="pressDigit(2)">2</ion-button>
+        <ion-button class="key" fill="clear" (click)="pressDigit(3)">3</ion-button>
+      </div>
+      <div class="row">
+        <ion-button class="key" fill="clear" (click)="pressDigit(4)">4</ion-button>
+        <ion-button class="key" fill="clear" (click)="pressDigit(5)">5</ion-button>
+        <ion-button class="key" fill="clear" (click)="pressDigit(6)">6</ion-button>
+      </div>
+      <div class="row">
+        <ion-button class="key" fill="clear" (click)="pressDigit(7)">7</ion-button>
+        <ion-button class="key" fill="clear" (click)="pressDigit(8)">8</ion-button>
+        <ion-button class="key" fill="clear" (click)="pressDigit(9)">9</ion-button>
+      </div>
+      <div class="row">
+        <ion-button class="key util" fill="clear" (click)="clear()">Clear</ion-button>
+        <ion-button class="key" fill="clear" (click)="pressDigit(0)">0</ion-button>
+        <ion-button class="key util" fill="clear" (click)="backspace()">⌫</ion-button>
+      </div>
+    </div>
+
+    <ion-button class="continue" expand="block" color="primary" [disabled]="pin.length !== 4" (click)="submit()">
+      Continue
+    </ion-button>
+
+    <ion-button expand="block" fill="clear" color="medium" *ngIf="mode === 'unlock' || mode === 'change'" (click)="resetPin()">
+      Forgot PIN? Reset
+    </ion-button>
+  </div>
+</ion-content>

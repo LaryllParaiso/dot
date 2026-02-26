@@ -1,2 +1,140 @@
 // For information on how to create your own theme, please refer to:
 // https://ionicframework.com/docs/theming/
+
+:root {
+  --dot-color-pink: #FF9AA2;
+  --dot-color-lavender: #B19CD9;
+  --dot-color-mint: #A8E6CF;
+  --dot-color-peach: #FFB6A3;
+  --dot-color-neutral-0: #FFFFFF;
+  --dot-color-neutral-50: #F5F5F5;
+  --dot-color-text: #4A4A4A;
+  --dot-color-text-muted: #9E9E9E;
+  --dot-color-bg: var(--dot-color-neutral-50);
+  --dot-color-primary: var(--dot-color-period);
+  --dot-color-period: #FF6B9D;
+  --dot-color-predicted: var(--dot-color-lavender);
+  --dot-color-fertile: #A8E6CF;
+  --dot-color-today: #FFD93D;
+  --dot-color-surface: #FFFFFF;
+  --dot-color-surface-muted: #F5F5F5;
+
+  --dot-color-border: rgba(0, 0, 0, 0.10);
+  --dot-color-divider: rgba(0, 0, 0, 0.06);
+  --dot-color-muted-bg: rgba(0, 0, 0, 0.04);
+  --dot-color-label-muted: rgba(0, 0, 0, 0.45);
+  --dot-color-icon-muted: rgba(0, 0, 0, 0.55);
+  --dot-color-tabbar-bg: rgba(255, 255, 255, 0.92);
+  --dot-color-tabbar-border: rgba(0, 0, 0, 0.06);
+
+  --dot-gradient-primary: linear-gradient(90deg, #FF9AA2 0%, #FF6B9D 100%);
+
+  --dot-font-heading: 'Poppins', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Roboto', sans-serif;
+  --dot-font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Roboto', sans-serif;
+
+  --dot-space-1: 4px;
+  --dot-space-2: 8px;
+  --dot-space-3: 12px;
+  --dot-space-4: 16px;
+  --dot-space-5: 20px;
+  --dot-space-6: 24px;
+  --dot-space-8: 32px;
+
+  --dot-radius-sm: 8px;
+  --dot-radius-md: 12px;
+  --dot-radius-lg: 16px;
+
+  --dot-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --dot-shadow-md: 0 2px 12px rgba(0, 0, 0, 0.08);
+  --dot-shadow-button: 0 2px 8px rgba(255, 106, 157, 0.3);
+  --dot-shadow-card: var(--dot-shadow-md);
+
+  --ion-font-family: var(--dot-font-body);
+
+  --ion-color-primary: #FF9AA2;
+  --ion-color-primary-rgb: 255, 154, 162;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #e6888f;
+  --ion-color-primary-tint: #ffa4ab;
+
+  --ion-color-secondary: #B19CD9;
+  --ion-color-secondary-rgb: 177, 156, 217;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #9c89be;
+  --ion-color-secondary-tint: #b9a6dd;
+
+  --ion-color-tertiary: #A8E6CF;
+  --ion-color-tertiary-rgb: 168, 230, 207;
+  --ion-color-tertiary-contrast: #0b2f23;
+  --ion-color-tertiary-contrast-rgb: 11, 47, 35;
+  --ion-color-tertiary-shade: #93cab6;
+  --ion-color-tertiary-tint: #b2e8d4;
+
+  --ion-color-success: #A8E6CF;
+  --ion-color-success-rgb: 168, 230, 207;
+  --ion-color-success-contrast: #0b2f23;
+  --ion-color-success-contrast-rgb: 11, 47, 35;
+  --ion-color-success-shade: #93cab6;
+  --ion-color-success-tint: #b2e8d4;
+
+  --ion-color-warning: #FFB6A3;
+  --ion-color-warning-rgb: 255, 182, 163;
+  --ion-color-warning-contrast: #3b1a12;
+  --ion-color-warning-contrast-rgb: 59, 26, 18;
+  --ion-color-warning-shade: #e6a190;
+  --ion-color-warning-tint: #ffbeab;
+
+  --ion-color-danger: #FF6B9D;
+  --ion-color-danger-rgb: 255, 107, 157;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #e65f8a;
+  --ion-color-danger-tint: #ff7aa7;
+
+  --ion-color-dark: #4A4A4A;
+  --ion-color-dark-rgb: 74, 74, 74;
+  --ion-color-dark-contrast: #ffffff;
+  --ion-color-dark-contrast-rgb: 255, 255, 255;
+  --ion-color-dark-shade: #414141;
+  --ion-color-dark-tint: #5c5c5c;
+
+  --ion-color-medium: #9E9E9E;
+  --ion-color-medium-rgb: 158, 158, 158;
+  --ion-color-medium-contrast: #ffffff;
+  --ion-color-medium-contrast-rgb: 255, 255, 255;
+  --ion-color-medium-shade: #8b8b8b;
+  --ion-color-medium-tint: #a8a8a8;
+
+  --ion-color-light: #F5F5F5;
+  --ion-color-light-rgb: 245, 245, 245;
+  --ion-color-light-contrast: #4A4A4A;
+  --ion-color-light-contrast-rgb: 74, 74, 74;
+  --ion-color-light-shade: #d8d8d8;
+  --ion-color-light-tint: #f6f6f6;
+
+  --ion-background-color: #FFFFFF;
+  --ion-text-color: #4A4A4A;
+}
+
+body.dark {
+  --dot-color-neutral-0: #0f0f12;
+  --dot-color-neutral-50: #16161a;
+  --dot-color-text: #f2f2f2;
+  --dot-color-text-muted: #b5b5b5;
+  --dot-color-bg: var(--dot-color-neutral-0);
+  --dot-color-surface: #1b1b20;
+  --dot-color-surface-muted: #16161a;
+
+  --dot-color-border: rgba(255, 255, 255, 0.14);
+  --dot-color-divider: rgba(255, 255, 255, 0.10);
+  --dot-color-muted-bg: rgba(255, 255, 255, 0.06);
+  --dot-color-label-muted: rgba(255, 255, 255, 0.55);
+  --dot-color-icon-muted: rgba(255, 255, 255, 0.65);
+  --dot-color-tabbar-bg: rgba(15, 15, 18, 0.92);
+  --dot-color-tabbar-border: rgba(255, 255, 255, 0.10);
+
+  --ion-background-color: var(--dot-color-neutral-0);
+  --ion-text-color: var(--dot-color-text);
+}

@@ -1,0 +1,45 @@
+<ion-content [fullscreen]="true">
+  <div class="wrap">
+    <div class="page-title">
+      <h1>Learn</h1>
+      <p class="u-text-muted">Discover helpful resources</p>
+    </div>
+
+    <ion-searchbar
+      class="dot-search"
+      placeholder="Search articles..."
+      [(ngModel)]="searchQuery"
+      inputmode="search"
+      show-clear-button="focus"
+    ></ion-searchbar>
+
+    <div class="chips" role="tablist" aria-label="Learn categories">
+      <button
+        type="button"
+        class="chip"
+        *ngFor="let c of categories"
+        [class.active]="selectedCategory === c.key"
+        (click)="toggleCategory(c.key)"
+      >
+        <ion-icon [name]="c.icon" aria-hidden="true"></ion-icon>
+        <span>{{ c.label }}</span>
+      </button>
+    </div>
+
+    <button
+      type="button"
+      class="article"
+      *ngFor="let t of filteredTopics"
+      (click)="openTopic(t.id)"
+    >
+      <div class="tag">{{ getCategoryLabel(t) }}</div>
+      <div class="title">{{ t.title }}</div>
+      <div class="desc u-text-muted">{{ t.subtitle }}</div>
+      <div class="meta">{{ getReadTimeMinutes(t) }} min read</div>
+    </button>
+
+    <div class="empty" *ngIf="!filteredTopics.length">
+      <div class="u-text-muted">No articles found.</div>
+    </div>
+  </div>
+</ion-content>

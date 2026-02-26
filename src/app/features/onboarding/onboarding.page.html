@@ -1,0 +1,125 @@
+<ion-content [fullscreen]="true">
+  <div class="wrap">
+    <div class="top-actions">
+      <ion-button fill="clear" size="small" (click)="finish()" [disabled]="isSaving">Skip</ion-button>
+    </div>
+
+    <div class="slide" *ngIf="step === 0">
+      <div class="icon-card icon-pink">
+        <img class="onboard-illust" src="assets/icon/calendar.webp" alt="" />
+      </div>
+      <h1>Track your cycle with confidence</h1>
+      <p class="u-text-muted">Simple, private period tracking designed just for you.</p>
+    </div>
+
+    <div class="slide" *ngIf="step === 1">
+      <div class="icon-card icon-green">
+        <img class="onboard-illust" src="assets/icon/NIuSkpARGDb5tMpl.webp" alt="" />
+      </div>
+      <h1>Your data stays private</h1>
+      <p class="u-text-muted">Everything is stored securely on your device. No account needed.</p>
+    </div>
+
+    <div class="slide" *ngIf="step === 2">
+      <div class="icon-card icon-purple">
+        <img class="onboard-illust" src="assets/icon/jK0Auvw0ZKspThWi.webp" alt="" />
+      </div>
+      <h1>Smart predictions</h1>
+      <p class="u-text-muted">Get personalized insights and reminders tailored to your cycle.</p>
+    </div>
+
+    <div class="setup" *ngIf="step === 3">
+      <div class="setup-title">
+        <h1>Let's get started!</h1>
+        <p class="u-text-muted">Just a couple quick questions to personalize your experience.</p>
+      </div>
+
+      <div class="dot-card setup-card">
+        <div class="setup-question">When did your last period start?</div>
+        <ion-item class="dot-input" lines="none">
+          <ion-input type="date" [(ngModel)]="lastPeriodStartIso"></ion-input>
+          <ion-icon slot="end" name="calendar-outline" aria-hidden="true"></ion-icon>
+        </ion-item>
+      </div>
+
+      <div class="dot-card setup-card">
+        <div class="setup-question">Average period duration (days)</div>
+        <div class="setup-subtext u-text-muted">Most periods last 3–7 days</div>
+        <div class="range-row">
+          <ion-range class="dot-range" min="1" max="14" step="1" [(ngModel)]="avgPeriodDuration"></ion-range>
+          <div class="range-value">{{ avgPeriodDuration }} days</div>
+        </div>
+      </div>
+
+      <div class="dot-card setup-card">
+        <div class="setup-question">How long is your typical cycle?</div>
+        <div class="setup-subtext u-text-muted">Don't worry if you're not sure - 28 days is average</div>
+        <div class="range-row">
+          <ion-range class="dot-range" min="10" max="60" step="1" [(ngModel)]="avgCycleLength"></ion-range>
+          <div class="range-value">{{ avgCycleLength }} days</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="dots" aria-hidden="true">
+        <span class="dot" [class.active]="step === 0"></span>
+        <span class="dot" [class.active]="step === 1"></span>
+        <span class="dot" [class.active]="step === 2"></span>
+        <span class="dot" [class.active]="step === 3"></span>
+      </div>
+
+      <div class="buttons">
+        <ion-button
+          class="dot-button-secondary"
+          [disabled]="isSaving"
+          *ngIf="step > 0 && step < 3"
+          (click)="back()"
+        >
+          Back
+        </ion-button>
+
+        <ion-button
+          class="dot-button-primary"
+          [disabled]="isSaving"
+          expand="block"
+          *ngIf="step === 0"
+          (click)="next()"
+        >
+          Next
+          <ion-icon slot="end" name="chevron-forward" aria-hidden="true"></ion-icon>
+        </ion-button>
+
+        <ion-button
+          class="dot-button-primary"
+          [disabled]="isSaving"
+          *ngIf="step === 1"
+          (click)="next()"
+        >
+          Next
+          <ion-icon slot="end" name="chevron-forward" aria-hidden="true"></ion-icon>
+        </ion-button>
+
+        <ion-button
+          class="dot-button-primary"
+          [disabled]="isSaving"
+          *ngIf="step === 2"
+          (click)="next()"
+        >
+          Get Started
+          <ion-icon slot="end" name="chevron-forward" aria-hidden="true"></ion-icon>
+        </ion-button>
+
+        <ion-button
+          class="dot-button-primary"
+          expand="block"
+          [disabled]="isSaving"
+          *ngIf="step === 3"
+          (click)="finish()"
+        >
+          {{ isSaving ? 'Saving...' : 'Start Tracking' }}
+        </ion-button>
+      </div>
+    </div>
+  </div>
+</ion-content>

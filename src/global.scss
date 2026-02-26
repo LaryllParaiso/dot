@@ -34,4 +34,129 @@
 
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import "@ionic/angular/css/palettes/dark.system.css";
+@import "@ionic/angular/css/palettes/dark.class.css";
+
+html,
+body {
+  font-family: var(--dot-font-body);
+  color: var(--dot-color-text);
+  background: var(--dot-color-bg);
+}
+
+ion-content {
+  --padding-bottom: var(--dot-tabbar-height, 0px);
+}
+
+.dot-bottom-sheet {
+  --border-radius: 18px;
+}
+
+.dot-bottom-sheet ion-content {
+  --padding-bottom: calc(140px + env(safe-area-inset-bottom) + var(--keyboard-offset, 0px));
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+ion-title,
+ion-card-title {
+  font-family: var(--dot-font-heading);
+}
+
+ion-button {
+  --border-radius: var(--dot-radius-md);
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+
+ion-button.ion-color-primary,
+ion-button.ion-color-danger {
+  --box-shadow: var(--dot-shadow-button);
+}
+
+ion-button.button-outline {
+  --border-width: 2px;
+}
+
+ion-button.dot-button-primary {
+  --background: var(--dot-gradient-primary);
+  --box-shadow: var(--dot-shadow-button);
+  --border-radius: 999px;
+  height: 56px;
+}
+
+ion-button.dot-button-secondary {
+  --background: transparent;
+  --color: var(--dot-color-text);
+  --border-color: rgba(0, 0, 0, 0.10);
+  --border-width: 1px;
+  --border-radius: 999px;
+  height: 56px;
+}
+
+ion-button.dot-icon-button {
+  --background: var(--dot-color-neutral-50);
+  --color: var(--dot-color-text);
+  --border-radius: 12px;
+  --padding-start: 0;
+  --padding-end: 0;
+  --padding-top: 0;
+  --padding-bottom: 0;
+  width: 40px;
+  height: 40px;
+}
+
+ion-card,
+.dot-card {
+  border-radius: var(--dot-radius-lg);
+  box-shadow: var(--dot-shadow-md);
+  background: var(--dot-color-surface);
+}
+
+ion-item.dot-input {
+  --background: var(--dot-color-neutral-50);
+  --border-radius: var(--dot-radius-sm);
+  --min-height: 52px;
+  --padding-start: 12px;
+  --inner-padding-end: 12px;
+}
+
+ion-item.dot-input.item-has-focus {
+  --background: var(--dot-color-neutral-0);
+}
+
+ion-range.dot-range {
+  --bar-background: rgba(0, 0, 0, 0.12);
+  --bar-background-active: var(--dot-color-period);
+  --knob-background: var(--dot-color-period);
+  --pin-background: var(--dot-color-period);
+}
+
+body:not(.dark) .insights-card .quick-title {
+  color: var(--dot-color-primary);
+}
+
+body:not(.dark) .insights-card .quick-sub {
+  color: var(--dot-color-text-muted);
+  opacity: 0.9;
+}
+
+.u-text-muted {
+  color: var(--dot-color-text-muted) !important;
+}
+
+.u-text-center {
+  text-align: center !important;
+}
+
+.u-mt-4 {
+  margin-top: var(--dot-space-4) !important;
+}
+
+.u-mb-4 {
+  margin-bottom: var(--dot-space-4) !important;
+}

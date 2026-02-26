@@ -1,0 +1,78 @@
+<ion-content [fullscreen]="true">
+  <div class="wrap" *ngIf="profile as p">
+    <button type="button" class="back" (click)="back()">
+      <ion-icon name="chevron-back" aria-hidden="true"></ion-icon>
+      <span>Back to Settings</span>
+    </button>
+
+    <div class="page-title">
+      <h1>Notifications</h1>
+      <p class="u-text-muted">Customize your reminders</p>
+    </div>
+
+    <div class="error" *ngIf="error">
+      <ion-text color="danger">{{ error }}</ion-text>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div class="icon pink"><ion-icon name="water-outline" aria-hidden="true"></ion-icon></div>
+        <div class="text">
+          <div class="title">Period Reminder</div>
+          <div class="sub u-text-muted">Get notified {{ p.notificationPreferences.daysBefore }} days before your predicted period</div>
+        </div>
+        <ion-toggle [(ngModel)]="p.notificationPreferences.enabled" (ngModelChange)="onChange()"></ion-toggle>
+      </div>
+
+      <div class="controls" *ngIf="p.notificationPreferences.enabled">
+        <div class="range">
+          <div class="label u-text-muted">Days before predicted period</div>
+          <div class="range-row">
+            <ion-range class="dot-range" min="1" max="7" step="1" snaps="true" [(ngModel)]="p.notificationPreferences.daysBefore" (ngModelChange)="onChange()"></ion-range>
+            <div class="value">{{ p.notificationPreferences.daysBefore }}</div>
+          </div>
+        </div>
+
+        <div class="time">
+          <div class="label u-text-muted">Reminder time</div>
+          <ion-input class="time-input" type="time" [(ngModel)]="p.notificationPreferences.reminderTime" (ngModelChange)="onChange()"></ion-input>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div class="icon mint"><ion-icon name="calendar-outline" aria-hidden="true"></ion-icon></div>
+        <div class="text">
+          <div class="title">Fertile Window</div>
+          <div class="sub u-text-muted">Show your fertile window in predictions</div>
+        </div>
+        <ion-toggle [(ngModel)]="p.settings.showFertileWindow" (ngModelChange)="onChange()"></ion-toggle>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div class="icon rose"><ion-icon name="time-outline" aria-hidden="true"></ion-icon></div>
+        <div class="text">
+          <div class="title">Daily Logging</div>
+          <div class="sub u-text-muted">Reminder to log your symptoms each day</div>
+        </div>
+        <ion-toggle [(ngModel)]="p.notificationPreferences.symptomReminder" (ngModelChange)="onChange()"></ion-toggle>
+      </div>
+
+      <div class="controls" *ngIf="p.notificationPreferences.symptomReminder">
+        <div class="time">
+          <div class="label u-text-muted">Daily reminder time</div>
+          <ion-input class="time-input" type="time" [(ngModel)]="p.notificationPreferences.symptomReminderTime" (ngModelChange)="onChange()"></ion-input>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip">
+      <div class="tip-title">💡 Pro tip</div>
+      <div class="u-text-muted">Enable daily logging reminders to get more accurate predictions over time!</div>
+    </div>
+
+  </div>
+</ion-content>

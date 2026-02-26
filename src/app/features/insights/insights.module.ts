@@ -1,0 +1,14 @@
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { IonicModule } from '@ionic/angular';
+import { BaseChartDirective } from 'ng2-charts';
+
+import { InsightsPageRoutingModule } from './insights-routing.module';
+import { InsightsPage } from './insights.page';
+
+@NgModule({
+  imports: [CommonModule, FormsModule, IonicModule, InsightsPageRoutingModule, BaseChartDirective],
+  declarations: [InsightsPage],
+})
+export class InsightsPageModule {}

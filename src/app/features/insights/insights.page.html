@@ -1,0 +1,176 @@
+<ion-content [fullscreen]="true">
+  <div class="wrap">
+    <div class="page-title">
+      <h1>Insights</h1>
+      <p class="u-text-muted">Track your patterns over time</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Insights tabs">
+      <button type="button" class="tab" [class.active]="segment === 'overview'" (click)="segment = 'overview'">
+        Overview
+      </button>
+      <button type="button" class="tab" [class.active]="segment === 'symptoms'" (click)="segment = 'symptoms'">
+        Symptoms
+      </button>
+      <button type="button" class="tab" [class.active]="segment === 'history'" (click)="segment = 'history'">
+        History
+      </button>
+    </div>
+
+    <div class="error" *ngIf="error">
+      <ion-text color="danger">{{ error }}</ion-text>
+    </div>
+
+    <div class="loading" *ngIf="isLoading">
+      <div class="u-text-muted">Loading…</div>
+    </div>
+
+    <ng-container *ngIf="snapshot as s">
+      <ng-container *ngIf="segment === 'overview'">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon pink"><ion-icon name="calendar-outline" aria-hidden="true"></ion-icon></div>
+            <div class="stat-value">{{ s.overview.avgCycleLengthDays ?? '—' }}<span *ngIf="s.overview.avgCycleLengthDays"> days</span></div>
+            <div class="stat-label u-text-muted">Average Cycle</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon rose"><ion-icon name="time-outline" aria-hidden="true"></ion-icon></div>
+            <div class="stat-value">{{ s.overview.avgPeriodDurationDays ?? '—' }}<span *ngIf="s.overview.avgPeriodDurationDays"> days</span></div>
+            <div class="stat-label u-text-muted">Period Duration</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon mint"><ion-icon name="trending-up-outline" aria-hidden="true"></ion-icon></div>
+            <div class="stat-value">{{ s.overview.regularity === 'regular' ? 'Regular' : (s.overview.regularity === 'irregular' ? 'Irregular' : 'Unknown') }}</div>
+            <div class="stat-label u-text-muted">Regularity</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon violet"><ion-icon name="repeat-outline" aria-hidden="true"></ion-icon></div>
+            <div class="stat-value">{{ s.overview.totalCycles }} cycles</div>
+            <div class="stat-label u-text-muted">Cycles Logged</div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-title">
+            <span class="bulb">💡</span>
+            <span>Did you know?</span>
+          </div>
+          <div class="u-text-muted">Tracking for 3+ months helps improve prediction accuracy. Keep logging to get better insights!</div>
+        </div>
+      </ng-container>
+
+      <ng-container *ngIf="segment === 'symptoms'">
+        <div class="card">
+          <div class="card-title">Symptom Intensity</div>
+          <div class="card-sub u-text-muted">{{ monthLabel }}</div>
+
+          <div class="heatmap">
+            <div class="heat-weekdays">
+              <div class="w" *ngFor="let w of weekdayLabels">{{ w }}</div>
+            </div>
+            <div class="heat-grid">
+              <div
+                class="heat-cell"
+                *ngFor="let c of heatmapCells"
+                [class.outside]="!c.inMonth"
+                [attr.data-i]="c.intensity"
+              >
+                {{ c.date | date : 'd' }}
+              </div>
+            </div>
+
+            <div class="heat-legend">
+              <div class="u-text-muted">Less</div>
+              <div class="heat-dots" aria-hidden="true">
+                <span class="heat-dot" data-i="0"></span>
+                <span class="heat-dot" data-i="1"></span>
+                <span class="heat-dot" data-i="2"></span>
+                <span class="heat-dot" data-i="3"></span>
+                <span class="heat-dot" data-i="4"></span>
+                <span class="heat-dot" data-i="5"></span>
+              </div>
+              <div class="u-text-muted">More</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Symptom Frequency</div>
+          <div class="card-sub u-text-muted">Last 30 days</div>
+
+          <div class="freq" *ngIf="symptomFrequency.length">
+            <div class="freq-row" *ngFor="let r of symptomFrequency">
+              <div class="freq-top">
+                <div class="freq-label">{{ r.label === 'Moody' ? 'Mood swings' : r.label }}</div>
+                <div class="u-text-muted">{{ r.count }} days</div>
+              </div>
+              <div class="freq-bar">
+                <div class="freq-fill" [style.width.%]="r.pct" [style.background]="r.color"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="u-text-muted" *ngIf="!symptomFrequency.length">No symptoms logged yet.</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Mood Overview</div>
+          <div class="card-sub u-text-muted">Last 30 days</div>
+
+          <div class="mood">
+            <div class="mood-chart">
+              <canvas baseChart [type]="'doughnut'" [data]="moodDonutData" [options]="donutOptions"></canvas>
+            </div>
+
+            <div class="mood-legend">
+              <div class="mood-item" *ngFor="let m of moodSlices">
+                <span class="mood-dot" [style.background]="m.color"></span>
+                <span class="mood-label">{{ m.label }}</span>
+                <span class="mood-pct u-text-muted">{{ m.pct }}%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Cycle Length Trend</div>
+          <div class="mini-bars">
+            <canvas baseChart [type]="'bar'" [data]="cycleBarData" [options]="miniBarOptions"></canvas>
+          </div>
+          <div class="avg u-text-muted">Average cycle: <strong>{{ s.overview.avgCycleLengthDays ?? '—' }} days</strong></div>
+        </div>
+      </ng-container>
+
+      <ng-container *ngIf="segment === 'history'">
+        <div class="card">
+          <div class="card-title">Recent Cycles</div>
+
+          <div class="recent" *ngIf="recentCycles.length">
+            <div class="recent-row" *ngFor="let c of recentCycles">
+              <div class="left">
+                <div class="month">{{ c.month }}</div>
+                <div class="u-text-muted">Started {{ c.started }}</div>
+              </div>
+
+              <div class="right">
+                <div class="len">{{ c.cycleLengthDays ?? '—' }}<span *ngIf="c.cycleLengthDays"> days</span></div>
+                <div class="mini-progress" aria-hidden="true">
+                  <div class="mini-fill" [style.width.%]="c.pct"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="u-text-muted" *ngIf="!recentCycles.length">No cycles yet.</div>
+        </div>
+      </ng-container>
+    </ng-container>
+
+    <div class="empty" *ngIf="!snapshot && !isLoading">
+      <div class="u-text-muted">No insights available yet. Log at least one cycle.</div>
+    </div>
+  </div>
+</ion-content>

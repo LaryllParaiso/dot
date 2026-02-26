@@ -1,0 +1,100 @@
+<ion-header class="sheet-header">
+  <div class="sheet-top">
+    <button type="button" class="close" (click)="close()" aria-label="Close">
+      <ion-icon name="close" aria-hidden="true"></ion-icon>
+    </button>
+
+    <div class="title">{{ title }}</div>
+
+    <button type="button" class="save" [disabled]="isSaving" (click)="save()">Save</button>
+  </div>
+</ion-header>
+
+<ion-content scrollY="true">
+  <div class="sheet">
+    <ion-text color="danger" *ngIf="error" class="error">{{ error }}</ion-text>
+
+    <div class="section" *ngIf="showPeriodControls">
+      <div class="section-title">Period</div>
+      <button
+        type="button"
+        class="action"
+        [disabled]="isSaving"
+        (click)="addPeriodStartAuto()"
+      >
+        <ion-icon name="water-outline" aria-hidden="true"></ion-icon>
+        <span>Add period start (auto length)</span>
+      </button>
+
+      <button
+        type="button"
+        class="action action-end"
+        [disabled]="isSaving || !periodCycle"
+        (click)="endPeriod()"
+      >
+        <ion-icon name="stop-circle-outline" aria-hidden="true"></ion-icon>
+        <span>End period</span>
+      </button>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Flow Level</div>
+      <div class="tiles tiles-3">
+        <button
+          type="button"
+          class="tile"
+          *ngFor="let f of flowTiles"
+          [class.on]="isFlowOn(f.key)"
+          [disabled]="isSaving"
+          (click)="setFlowLevel(f.key)"
+        >
+          <ion-icon [name]="f.icon" aria-hidden="true"></ion-icon>
+          <div class="label">{{ f.label }}</div>
+        </button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Symptoms</div>
+      <div class="tiles">
+        <button
+          type="button"
+          class="tile"
+          *ngFor="let s of symptomTiles"
+          [class.on]="isPhysicalOn(s.key)"
+          (click)="togglePhysical(s.key)"
+        >
+          <ion-icon [name]="s.icon" aria-hidden="true"></ion-icon>
+          <div class="label">{{ s.label }}</div>
+        </button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Mood</div>
+      <div class="tiles tiles-3">
+        <button
+          type="button"
+          class="tile"
+          *ngFor="let m of moodTiles"
+          [class.on]="isMoodOn(m.key)"
+          (click)="toggleMood(m.key)"
+        >
+          <ion-icon [name]="m.icon" aria-hidden="true"></ion-icon>
+          <div class="label">{{ m.label }}</div>
+        </button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Notes</div>
+      <ion-textarea
+        class="notes"
+        autoGrow="true"
+        rows="4"
+        placeholder="Add any notes about how you're feeling..."
+        [(ngModel)]="notes"
+      ></ion-textarea>
+    </div>
+  </div>
+</ion-content>
